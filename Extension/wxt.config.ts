@@ -11,6 +11,7 @@ export default defineConfig({
     permissions: [
       'sidePanel',
       'scripting',
+      'storage',
     ],
     icons: {
       16: 'icon/16.png',

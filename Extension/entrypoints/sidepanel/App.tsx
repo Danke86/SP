@@ -1,15 +1,11 @@
-import ChatComposer from './components/ChatComposer';
-import ChatHistory from './components/ChatHistory';
-import Header from './components/Header';
-import PageContext from './components/PageContext';
+import Chat from "./components/Chat";
+import Header from "./components/Header";
 
 function App() {
   return (
     <>
       <Header />
-      <ChatHistory />
-      <PageContext />
-      <ChatComposer />
+      <Chat />
     </>
   );
 }
