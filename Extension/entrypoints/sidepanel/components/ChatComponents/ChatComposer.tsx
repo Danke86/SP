@@ -1,18 +1,16 @@
-import type {
-  Message,
-  msgTypeVariant,
-  senderVariant,
-} from "../../types/Message";
+import type { msgTypeVariant, senderVariant } from "../../types/Message";
 import { Button } from "./Button";
-import type { FormEvent } from "react";
+import type { SubmitEvent } from "react";
 
 type ChatComposerProps = {
   currentMessage: string;
   setCurrentMessage: (message: string) => void;
   addMessage: (
     type: msgTypeVariant,
-    sender: senderVariant,
     content: string,
+    dateSent: Date,
+    sender?: senderVariant,
+    status?: number,
   ) => void;
 };
 
@@ -21,9 +19,13 @@ export function ChatComposer({
   setCurrentMessage,
   addMessage,
 }: ChatComposerProps) {
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
-    addMessage("chat", "user", currentMessage);
+
+    // remove empty string
+    if (currentMessage.trim() == "") return null;
+
+    addMessage("chat", currentMessage, new Date(), "user");
     setCurrentMessage("");
   }
 

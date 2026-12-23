@@ -1,13 +1,18 @@
 import { type ReactNode } from "react";
 import type { Message, msgTypeVariant, senderVariant } from "../types/Message";
 import { MessageContext } from "./useMessages";
+import { useLocalStorage } from "../hooks/useLocalStorage";
 
 type AppProviderProps = {
   children: ReactNode;
 };
 
 export function AppProvider({ children }: AppProviderProps) {
-  const [messages, setMessages] = useState<Message[]>([]);
+  // const [messages, setMessages] = useState<Message[]>([]);
+  const [messages, setMessages] = useLocalStorage<Message[]>("messages", []);
+
+  // Maximum number of messages in history
+  const MAX_MESSAGES = 20;
 
   // Add a message into the list
   function addMessage(
@@ -17,46 +22,19 @@ export function AppProvider({ children }: AppProviderProps) {
     sender?: senderVariant,
     status?: number,
   ) {
-    // Status is null
-    if (status == null) {
-      setMessages((curr) => [
+    setMessages((curr) =>
+      [
         ...curr,
         {
           id: crypto.randomUUID(),
-          type: type,
-          content: content,
-          dateSent: new Date(),
+          type,
+          content,
+          dateSent,
+          ...(sender != null ? { sender } : {}),
+          ...(status != null ? { status } : {}),
         },
-      ]);
-
-      return null;
-    }
-    // if sender is null
-    if (sender == null) {
-      setMessages((curr) => [
-        ...curr,
-        {
-          id: crypto.randomUUID(),
-          type: type,
-          content: content,
-          dateSent: new Date(),
-        },
-      ]);
-
-      return null;
-    }
-
-    // Sender is known
-    setMessages((curr) => [
-      ...curr,
-      {
-        id: crypto.randomUUID(),
-        type: type,
-        sender: sender,
-        content: content,
-        dateSent: new Date(),
-      },
-    ]);
+      ].slice(-MAX_MESSAGES),
+    );
   }
 
   return (

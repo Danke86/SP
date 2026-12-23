@@ -17,7 +17,9 @@ export const MessageContext = createContext<MessageContextValue | null>(null);
 
 export function useMessages() {
   const messageContext = useContext(MessageContext);
-  if (MessageContext == null) throw new Error("Null Context");
+  if (messageContext == null) {
+    throw new Error("Null Context");
+  }
 
   return messageContext;
 }

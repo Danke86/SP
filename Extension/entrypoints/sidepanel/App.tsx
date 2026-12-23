@@ -1,11 +1,14 @@
 import Chat from "./components/Chat";
 import Header from "./components/Header";
+import { AppProvider } from "./provider/AppProvider";
 
 function App() {
   return (
     <>
-      <Header />
-      <Chat />
+      <AppProvider>
+        <Header />
+        <Chat />
+      </AppProvider>
     </>
   );
 }
