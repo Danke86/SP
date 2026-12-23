@@ -7,6 +7,6 @@ export type Message = {
   type: msgTypeVariant; // "chat", "system", "warning"
   content: string; // Text content
   dateSent: Date; // Date sent
-  sender?: string; // sender (user, assistant)
+  sender?: senderVariant; // sender (user, assistant)
   status?: number; // status
 };
